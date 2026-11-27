@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="id">
+<title>Sumatif Akhir Semester - Matematika Kelas 8</title>
+<style>
+:root{--ink:#14213d;--paper:#f7f8fb;--line:#d5dbe8;--blue:#1d4ed8;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,Roboto,sans-serif;background:var(--paper);color:var(--ink);
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,select,input{font:inherit}
+.screen{display:none;min-height:100%}.screen.on{display:block}
+.card{max-width:440px;margin:0 auto;padding:28px 22px}
+h1{font-size:1.35rem;margin:0 0 4px;line-height:1.25}
+.sub{color:#51607f;margin:0 0 22px;font-size:.92rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+.btn{width:100%;margin-top:20px;padding:13px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.err{color:var(--red);font-size:.88rem;margin-top:10px;min-height:1.2em}
+.rules{font-size:.85rem;color:#51607f;padding-left:18px;margin:16px 0 0}
+/* exam */
+#s-exam{height:100%;flex-direction:column}
+#s-exam.on{display:flex}
+header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--ink);color:#fff;flex-wrap:wrap}
+header .t{font-weight:700;font-size:.85rem;flex:1;min-width:90px}
+.chip{font-size:.74rem;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+.chip.warn{background:var(--amber)}.chip.low{background:var(--red)}
+#btnList{padding:7px 11px;border:0;border-radius:7px;background:#fff;color:var(--ink);font-weight:700;font-size:.8rem}
+#body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 24px}
+.qwrap{max-width:720px;margin:0 auto}
+.qno{font-size:.8rem;color:#51607f;margin-bottom:6px}
+.qtext{font-size:1.02rem;line-height:1.55;margin-bottom:14px;white-space:pre-wrap}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1.5px solid var(--line);border-radius:9px;background:#fff;margin-bottom:8px;cursor:pointer;font-size:.97rem;line-height:1.45}
+.opt b{min-width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.78rem;flex:none}
+.opt.sel{border-color:var(--blue);background:#eaf0ff}.opt.sel b{background:var(--blue);color:#fff;border-color:var(--blue)}
+footer{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+footer .btn{margin:0;padding:10px;font-size:.9rem}
+footer .fin{background:var(--green)}
+.stat{display:flex;gap:6px;padding:6px 10px;background:#eef1f8;font-size:.74rem;flex-wrap:wrap;justify-content:center}
+.stat span{white-space:nowrap}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,18,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:12px;padding:16px;width:100%;max-width:380px;max-height:80vh;overflow:auto}
+.box h2{font-size:1rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.n{height:38px;border:1.5px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-weight:600;font-size:.82rem}
+.n.done{background:var(--green);border-color:var(--green);color:#fff}
+.n.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.legend{display:flex;gap:10px;font-size:.72rem;margin-top:10px;color:#51607f;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid var(--line);vertical-align:-1px;margin-right:4px}
+#alarm{position:fixed;inset:0;background:var(--red);color:#fff;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#alarm.on{display:flex;animation:fl .6s infinite alternate}
+@keyframes fl{to{background:#7f1d1d}}
+@media (prefers-reduced-motion:reduce){#alarm.on{animation:none}}
+.res{text-align:center}.score{font-size:3.4rem;font-weight:800;margin:6px 0}
+.badge{display:inline-block;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.85rem;background:#e0e7ff}
+.badge.dq{background:#fee2e2;color:var(--red)}
+#sendMsg{margin-top:18px;font-weight:600}
+@media (max-width:480px){.qtext{font-size:.97rem}.opt{font-size:.92rem}}
+</style>
+</head>
+<body>
+
+<!-- 1. LOGIN -->
+<div class="screen on" id="s-login"><div class="card">
+ <h1>Sumatif Akhir Semester</h1>
+ <p class="sub">Matematika · Kelas 8 · Waktu 90 menit</p>
+ <label for="nama">Nama Lengkap</label>
+ <input id="nama" autocomplete="off" placeholder="Tulis nama lengkap">
+ <label for="kelas">Kelas</label>
+ <select id="kelas"><option value="">Pilih kelas</option><option>8 A</option><option>8 B</option><option>8 C</option><option>8 D</option></select>
+ <label for="token">Token Ujian</label>
+ <input id="token" autocomplete="off" inputmode="numeric" placeholder="Token dari guru">
+ <div class="err" id="e-login"></div>
+ <button class="btn" id="bLogin">Lanjut</button>
+</div></div>
+
+<!-- 2. PERSIAPAN -->
+<div class="screen" id="s-prep"><div class="card">
+ <h1>Siap Memulai</h1>
+ <p class="sub">Baca aturan berikut, lalu mulai ujian.</p>
+ <button class="btn" id="bStart">Mulai Ujian</button>
+ <ul class="rules">
+  <li>Ujian berjalan layar penuh. Jangan pindah tab atau keluar layar.</li>
+  <li>Peringatan ke-3 akan menghentikan ujian dan siswa dinyatakan diskualifikasi.</li>
+  <li>Klik kanan, salin, tempel, dan pintasan keyboard dinonaktifkan.</li>
+ </ul>
+</div></div>
+
+<!-- 4. UJIAN -->
+<div class="screen" id="s-exam">
+ <header>
+  <div class="t" id="hName"></div>
+  <span class="chip" id="hTimer">90:00</span>
+  <button id="btnList">Daftar Soal</button>
+ </header>
+ <div class="stat"><span>Terjawab: <b id="stDone">0</b></span><span>Belum: <b id="stLeft">0</b></span><span>Sisa peringatan: <b id="stWarn">3</b></span></div>
+ <div id="body"><div class="qwrap" id="qwrap"></div></div>
+ <footer>
+  <button class="btn alt" id="bPrev">Sebelumnya</button>
+  <button class="btn" id="bNext">Berikutnya</button>
+  <button class="btn fin" id="bFin">Selesai</button>
+ </footer>
+</div>
+
+<div class="modal" id="mList"><div class="box">
+ <h2>Daftar Soal</h2><div class="grid" id="grid"></div>
+ <div class="legend"><span><i></i>Belum</span><span><i style="background:var(--blue);border-color:var(--blue)"></i>Aktif</span><span><i style="background:var(--green);border-color:var(--green)"></i>Terjawab</span></div>
+ <button class="btn alt" id="bCloseList">Tutup</button>
+</div></div>
+
+<div class="modal" id="mConfirm"><div class="box">
+ <h2>Kumpulkan jawaban?</h2>
+ <p id="cText" style="line-height:1.6"></p>
+ <button class="btn fin" id="bYes" style="background:var(--green)">Ya, kumpulkan</button>
+ <button class="btn alt" id="bNo">Kembali ke soal</button>
+</div></div>
+
+<div id="alarm"><h1 style="font-size:1.6rem">PERINGATAN!</h1><p id="alarmTxt" style="max-width:320px;line-height:1.5">Kembali ke halaman ujian sekarang.</p></div>
+
+<!-- 5. HASIL -->
+<div class="screen" id="s-res"><div class="card res">
+ <h1>Ujian Selesai</h1>
+ <p class="sub" id="rWho"></p>
+ <div class="score" id="rScore">0</div>
+ <span class="badge" id="rStatus"></span>
+ <p id="rInfo" class="sub" style="margin-top:14px"></p>
+ <div id="sendMsg"></div>
+ <button class="btn alt" id="bRetry" style="display:none">Kirim ulang data</button>
+</div></div>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxBw8VTOqmdF4ZQdF3-L7Pk8_kYx4AAde4jEG6dGatP9OVlcFUgXVmB2EfKKjcGdTr1vQ/exec";
+const TOKEN = "12345";
+const DURASI_MENIT = 90;
+const MAX_PERINGATAN = 3;
+
+/* Kunci jawaban dari file Kunci_jawaban_uts_mtk.docx (nomor 1-40) */
+const KUNCI = "ABCBCCBBCB ACCBCCCBAC BBCBAD BBBDAABBCCBBBB".replace(/ /g,"");
+/* Catatan: string di atas diurutkan 1..40. */
+
+/* TEKS SOAL (dari SOAL_UTS_MTK.docx). Format: nomor: {q:"teks soal", o:["pilihan A","pilihan B","pilihan C","pilihan D"]}
+   Soal yang belum diisi memakai teks cadangan. */
+const TEKS = {
+  1: { q: "Diketahui A = {1, 2, 3} dan B = {2, 4, 6}. Relasi “dua kali dari” dari A ke B dinyatakan dengan pasangan berurutan ....", o: ["{(1, 2), (2, 4), (3, 6)}", "{(2, 1), (4, 2), (6, 3)}", "{(1, 4), (2, 6), (3, 2)}", "{(1, 6), (2, 4), (3, 2)}"] },
+  2: { q: "Relasi yang memasangkan setiap anggota domain dengan tepat satu anggota kodomain disebut ....", o: ["Korespondensi sembarang", "Fungsi", "Irisan", "Gabungan"] },
+  3: { q: "Diketahui f(x) = 3x + 2. Nilai f(4) adalah ....", o: ["10", "12", "14", "16"] },
+  4: { q: "Jika f(x) = 2x − 5, maka nilai f(7) adalah ....", o: ["7", "9", "12", "14"] },
+  5: { q: "Diketahui fungsi f(x) = x² − 1. Nilai f(5) adalah ....", o: ["16", "20", "24", "25"] },
+  6: { q: "Himpunan A = {a, b, c, d} disebut domain suatu fungsi. Banyak anggota domain tersebut adalah ....", o: ["2", "3", "4", "5"] },
+  7: { q: "Jika f(x) = 4x + 1 dan f(a) = 13, nilai a adalah ....", o: ["2", "3", "4", "5"] },
+  8: { q: "Diketahui pasangan berurutan {(1, 3), (2, 5), (3, 7), (4, 9)}. Aturan fungsi yang sesuai adalah ....", o: ["f(x) = x + 2", "f(x) = 2x + 1", "f(x) = 2x − 1", "f(x) = 3x"] },
+  9: { q: "Pada segitiga siku-siku, sisi terpanjang yang berada di hadapan sudut siku-siku disebut ....", o: ["Alas", "Tinggi", "Hipotenusa", "Median"] },
+  10: { q: "Rumus Dalil Pythagoras untuk segitiga siku-siku dengan sisi siku-siku a dan b serta hipotenusa c adalah ....", o: ["a + b = c", "a² + b² = c²", "a² − b² = c²", "a × b = c²"] },
+  11: { q: "Sebuah segitiga siku-siku memiliki sisi siku-siku 3 cm dan 4 cm. Panjang hipotenusanya adalah ....", o: ["5 cm", "6 cm", "7 cm", "8 cm"] },
+  12: { q: "Panjang hipotenusa suatu segitiga siku-siku 13 cm dan salah satu sisi siku-sikunya 5 cm. Panjang sisi siku-siku lainnya adalah ....", o: ["8 cm", "10 cm", "12 cm", "14 cm"] },
+  13: { q: "Sebuah tangga panjangnya 10 m disandarkan pada dinding. Jarak kaki tangga ke dinding 6 m. Tinggi ujung tangga pada dinding adalah ....", o: ["6 m", "7 m", "8 m", "9 m"] },
+  14: { q: "Kelompok bilangan berikut yang merupakan tripel Pythagoras adalah ....", o: ["2, 3, 4", "5, 12, 13", "4, 5, 6", "6, 7, 8"] },
+  15: { q: "Sebuah persegi panjang memiliki panjang 12 cm dan lebar 5 cm. Panjang diagonalnya adalah ....", o: ["11 cm", "12 cm", "13 cm", "14 cm"] },
+  16: { q: "Jarak antara titik A(1, 2) dan B(4, 6) pada bidang koordinat adalah ....", o: ["3 satuan", "4 satuan", "5 satuan", "6 satuan"] },
+  17: { q: "Nilai dari 2⁴ adalah ....", o: ["8", "12", "16", "24"] },
+  18: { q: "Bentuk perkalian berulang dari 3⁵ adalah ....", o: ["3 × 5", "3 × 3 × 3 × 3 × 3", "5 × 5 × 5", "3 + 3 + 3 + 3 + 3"] },
+  19: { q: "Hasil dari 2³ × 2² adalah ....", o: ["2⁵", "2⁶", "2⁸", "2¹"] },
+  20: { q: "Hasil dari 5⁶ : 5² adalah ....", o: ["5²", "5³", "5⁴", "5⁸"] },
+  21: { q: "Nilai dari (3²)³ adalah ....", o: ["3⁵", "3⁶", "3⁸", "3⁹"] },
+  22: { q: "Hasil dari 7⁰ adalah ....", o: ["0", "1", "7", "70"] },
+  23: { q: "Bentuk sederhana dari 2⁻³ adalah ....", o: ["−8", "−1/8", "1/8", "8"] },
+  24: { q: "Nilai dari 10³ adalah ....", o: ["100", "1.000", "10.000", "100.000"] },
+  25: { q: "Bentuk umum persamaan garis lurus adalah ....", o: ["y = mx + c", "y = ax² + b", "y = x³", "y = a/x"] },
+  26: { q: "Gradien garis y = 4x − 3 adalah ....", o: ["−4", "−3", "3", "4"] },
+  27: { q: "Gradien garis y = −2x + 7 adalah ....", o: ["−7", "−2", "2", "7"] },
+  28: { q: "Persamaan garis dengan gradien 3 dan memotong sumbu-Y di titik (0, 2) adalah ....", o: ["y = 2x + 3", "y = 3x + 2", "y = 3x − 2", "y = −3x + 2"] },
+  29: { q: "Gradien garis yang melalui titik (1, 2) dan (3, 6) adalah ....", o: ["1", "2", "3", "4"] },
+  30: { q: "Garis yang sejajar dengan y = 5x + 1 memiliki gradien ....", o: ["−5", "−1", "1", "5"] },
+  31: { q: "Persamaan garis yang melalui titik (0, −4) dan memiliki gradien 2 adalah ....", o: ["y = 2x − 4", "y = −2x − 4", "y = 4x + 2", "y = 2x + 4"] },
+  32: { q: "Jika gradien suatu garis adalah nol, garis tersebut sejajar dengan ....", o: ["Sumbu-X", "Sumbu-Y", "Garis y = x", "Garis x = 0"] },
+  33: { q: "Sistem persamaan linear dua variabel adalah sistem persamaan yang memiliki ....", o: ["Satu variabel berpangkat dua", "Dua variabel berpangkat satu", "Tiga variabel berpangkat satu", "Satu variabel berpangkat tiga"] },
+  34: { q: "Manakah yang merupakan persamaan linear dua variabel?", o: ["x² + y = 5", "2x + 3y = 12", "xy = 8", "x³ + y = 4"] },
+  35: { q: "Penyelesaian dari sistem x + y = 10 dan x − y = 2 adalah ....", o: ["x = 4, y = 6", "x = 5, y = 5", "x = 6, y = 4", "x = 7, y = 3"] },
+  36: { q: "Diketahui 2x + y = 11 dan x + y = 7. Nilai x adalah ....", o: ["2", "3", "4", "5"] },
+  37: { q: "Jika x + 2y = 11 dan x = 3, nilai y adalah ....", o: ["3", "4", "5", "6"] },
+  38: { q: "Harga 2 pensil dan 1 buku adalah Rp8.000,00, sedangkan harga 1 pensil dan 1 buku adalah Rp5.000,00. Harga sebuah pensil adalah ....", o: ["Rp2.000,00", "Rp3.000,00", "Rp4.000,00", "Rp5.000,00"] },
+  39: { q: "Jumlah dua bilangan adalah 15 dan selisihnya 3. Kedua bilangan tersebut adalah ....", o: ["8 dan 7", "9 dan 6", "10 dan 5", "11 dan 4"] },
+  40: { q: "Diketahui 3x + y = 13 dan x + y = 7. Nilai 2x + y adalah ....", o: ["9", "10", "11", "12"] },
+};
+
+const SOAL = [...KUNCI].map((k, i) => {
+  const t = TEKS[i + 1];
+  return { q: t ? t.q : "[Teks soal nomor " + (i + 1) + " belum diisi]", o: t ? t.o : ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"], k };
+});
+
+/* ============ UTIL ============ */
+const $ = id => document.getElementById(id);
+const L = "ABCD";
+let user = {}, cur = 0, ans = {}, warns = 0, started = false, finished = false;
+let endAt = 0, timerId = null, actx = null, sirenNodes = null, sirenTimer = null, lastViolation = 0, away = false;
+
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.remove("on")); $(id).classList.add("on"); }
+
+/* ============ LOGIN ============ */
+$("bLogin").onclick = () => {
+  const n = $("nama").value.trim(), k = $("kelas").value, t = $("token").value.trim();
+  if (!n) return $("e-login").textContent = "Nama lengkap wajib diisi.";
+  if (!k) return $("e-login").textContent = "Pilih kelas terlebih dahulu.";
+  if (t !== TOKEN) return $("e-login").textContent = "Token salah. Tanyakan token ke guru.";
+  user = { nama: n, kelas: k };
+  show("s-prep");
+};
+
+/* ============ PERSIAPAN ============ */
+$("bStart").onclick = async () => {
+  try { actx = new (window.AudioContext || window.webkitAudioContext)(); await actx.resume(); } catch (e) {}
+  try {
+    const el = document.documentElement;
+    const f = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (f) await f.call(el);
+  } catch (e) { console.warn("Fullscreen gagal:", e); }
+  startExam();
+};
+
+/* ============ UJIAN ============ */
+function startExam(){
+  started = true;
+  $("hName").textContent = user.nama + " · " + user.kelas;
+  show("s-exam");
+  endAt = Date.now() + DURASI_MENIT * 60000;
+  timerId = setInterval(tick, 500); tick();
+  buildGrid(); render();
+}
+function tick(){
+  const s = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+  $("hTimer").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  $("hTimer").className = "chip" + (s < 300 ? " low" : "");
+  if (s <= 0) finish("Selesai (Waktu Habis)");
+}
+function render(){
+  const s = SOAL[cur];
+  $("qwrap").innerHTML = '<div class="qno">Soal ' + (cur + 1) + ' dari ' + SOAL.length + '</div><div class="qtext"></div><div id="opts"></div>';
+  $("qwrap").querySelector(".qtext").textContent = s.q;
+  s.o.forEach((o, i) => {
+    const d = document.createElement("div");
+    d.className = "opt" + (ans[cur] === i ? " sel" : "");
+    d.innerHTML = "<b>" + L[i] + "</b><span></span>"; d.lastChild.textContent = o;
+    d.onclick = () => { ans[cur] = i; render(); updateStats(); };
+    $("opts").appendChild(d);
+  });
+  $("body").scrollTop = 0;
+  $("bPrev").disabled = cur === 0; $("bNext").disabled = cur === SOAL.length - 1;
+  updateStats();
+}
+function updateStats(){
+  const d = Object.keys(ans).length;
+  $("stDone").textContent = d; $("stLeft").textContent = SOAL.length - d;
+  $("stWarn").textContent = MAX_PERINGATAN - warns;
+  buildGrid();
+}
+function buildGrid(){
+  const g = $("grid"); g.innerHTML = "";
+  SOAL.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.className = "n" + (i === cur ? " cur" : ans[i] !== undefined ? " done" : "");
+    b.textContent = i + 1;
+    b.onclick = () => { cur = i; $("mList").classList.remove("on"); render(); };
+    g.appendChild(b);
+  });
+}
+$("bPrev").onclick = () => { if (cur > 0) { cur--; render(); } };
+$("bNext").onclick = () => { if (cur < SOAL.length - 1) { cur++; render(); } };
+$("btnList").onclick = () => $("mList").classList.add("on");
+$("bCloseList").onclick = () => $("mList").classList.remove("on");
+$("bFin").onclick = () => {
+  const d = Object.keys(ans).length;
+  $("cText").innerHTML = "Terjawab: <b>" + d + "</b><br>Belum dijawab: <b>" + (SOAL.length - d) + "</b><br>Setelah dikumpulkan, jawaban tidak bisa diubah.";
+  $("mConfirm").classList.add("on");
+};
+$("bNo").onclick = () => $("mConfirm").classList.remove("on");
+$("bYes").onclick = () => { $("mConfirm").classList.remove("on"); finish("Selesai"); };
+
+/* ============ ANTI-CURANG ============ */
+["contextmenu", "copy", "cut", "paste", "selectstart", "dragstart"].forEach(ev =>
+  document.addEventListener(ev, e => { if (e.target.closest && e.target.closest("input,select") && ev === "selectstart") return; e.preventDefault(); }));
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey;
+  const bad = e.key === "F12" || e.key === "PrintScreen" || e.key === "F11" ||
+    (c && ["c", "v", "x", "u", "s", "p", "a", "f", "r"].includes(k)) ||
+    (c && e.shiftKey && ["i", "j", "c", "k"].includes(k)) || (c && k === "tab") || (e.altKey && k === "tab");
+  if (bad && !(e.target.matches && e.target.matches("input") && c && ["v", "c", "a", "x"].includes(k) && !started)) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+window.addEventListener("beforeunload", e => { if (started && !finished) { e.preventDefault(); e.returnValue = ""; } });
+
+/* Sirine via Web Audio API (tanpa file eksternal) */
+function startSiren(){
+  if (!actx || sirenNodes) return;
+  const osc = actx.createOscillator(), gain = actx.createGain();
+  osc.type = "sawtooth"; gain.gain.value = 0.35;
+  osc.connect(gain); gain.connect(actx.destination); osc.start();
+  let up = true;
+  sirenTimer = setInterval(() => {
+    const t = actx.currentTime;
+    osc.frequency.cancelScheduledValues(t);
+    osc.frequency.setValueAtTime(up ? 600 : 1200, t);
+    osc.frequency.linearRampToValueAtTime(up ? 1200 : 600, t + 0.5);
+    up = !up;
+  }, 500);
+  sirenNodes = { osc, gain };
+}
+function stopSiren(){
+  clearInterval(sirenTimer); sirenTimer = null;
+  if (sirenNodes) { try { sirenNodes.osc.stop(); sirenNodes.osc.disconnect(); sirenNodes.gain.disconnect(); } catch (e) {} sirenNodes = null; }
+}
+
+/* Deteksi keluar layar dengan debounce (visibilitychange + blur terpicu bersamaan -> dihitung 1x) */
+function onAway(){
+  if (!started || finished) return;
+  away = true; startSiren(); $("alarm").classList.add("on");
+  const now = Date.now();
+  if (now - lastViolation < 1500) return;       // debounce
+  lastViolation = now;
+  warns++; updateStats();
+  $("alarmTxt").textContent = warns >= MAX_PERINGATAN ? "Batas peringatan tercapai. Ujian dihentikan." : "Peringatan " + warns + " dari " + MAX_PERINGATAN + ". Kembali ke halaman ujian sekarang.";
+  if (warns >= MAX_PERINGATAN) { stopSiren(); $("alarm").classList.remove("on"); finish("Diskualifikasi (Curang)"); }
+}
+function onBack(){
+  if (!away) return;
+  away = false; stopSiren(); $("alarm").classList.remove("on");
+  if (started && !finished && !document.fullscreenElement) {
+    try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }
+}
+document.addEventListener("visibilitychange", () => document.hidden ? onAway() : onBack());
+window.addEventListener("blur", () => setTimeout(() => { if (!document.hasFocus()) onAway(); }, 50));
+window.addEventListener("focus", onBack);
+
+/* ============ PENGUMPULAN ============ */
+let payload = null;
+function finish(status){
+  if (finished) return;
+  finished = true; clearInterval(timerId); stopSiren();
+  $("alarm").classList.remove("on");
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  let benar = 0;
+  SOAL.forEach((s, i) => { if (ans[i] !== undefined && L[ans[i]] === s.k) benar++; });
+  const POIN = 100 / SOAL.length;                       // 100 / 40 soal = 2,5 poin per soal benar
+  const skor = Math.round(benar * POIN * 100) / 100;     // skor maksimal 100
+  const terjawab = Object.keys(ans).length, salah = terjawab - benar, kosong = SOAL.length - terjawab;
+  const detail = SOAL.map((s, i) => (i + 1) + ":" + (ans[i] !== undefined ? L[ans[i]] : "-") + "(" + s.k + ")").join(", ");
+  payload = {
+    waktu: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+    nama: user.nama, kelas: user.kelas, skor, status,
+    terjawab, detail
+  };
+  $("rWho").textContent = user.nama + " · " + user.kelas;
+  $("rScore").textContent = skor;
+  $("rStatus").textContent = status; $("rStatus").className = "badge" + (status.startsWith("Diskualifikasi") ? " dq" : "");
+  $("rInfo").textContent = "Benar " + benar + " · Salah " + salah + " · Kosong " + kosong + " (dari " + SOAL.length + " soal, " + POIN.toString().replace(".", ",") + " poin per soal benar, skor maksimal 100)";
+  show("s-res"); kirim();
+}
+async function kirim(){
+  $("bRetry").style.display = "none";
+  $("sendMsg").style.color = ""; $("sendMsg").textContent = "Mengirim data...";
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    $("sendMsg").style.color = "var(--green)"; $("sendMsg").textContent = "Data berhasil terkirim";
+  } catch (e) {
+    $("sendMsg").style.color = "var(--red)"; $("sendMsg").textContent = "Data gagal terkirim. Periksa internet, lalu kirim ulang.";
+    $("bRetry").style.display = "block";
+  }
+}
+$("bRetry").onclick = kirim;
+
+/* ============ KODE GOOGLE APPS SCRIPT (tempel di script.google.com) ============
+function doPost(e){
+  var d = JSON.parse(e.postData.contents);
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Hasil") || SpreadsheetApp.getActiveSpreadsheet().insertSheet("Hasil");
+  if (sh.getLastRow() === 0) sh.appendRow(["Waktu","Nama","Kelas","Skor","Status","Jumlah Terjawab","Detail Jawaban"]);
+  sh.appendRow([d.waktu,d.nama,d.kelas,d.skor,d.status,d.terjawab,d.detail]);
+  return ContentService.createTextOutput("ok");
+}
+Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone. Salin URL ke GOOGLE_SCRIPT_URL.
+================================================================================ */
+</script>
+</body>
+</html>
